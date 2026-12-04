@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>自己紹介 — 21時に寝る、大学3年です</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f7f5;
+    --surface:#ffffff;
+    --text:#101010;
+    --muted:#6f6f6a;
+    --line:#e3e3de;
+    --line-strong:#101010;
+    --black:#101010;
+    --white:#ffffff;
+    --soft:#eeeeea;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0c0c;
+      --surface:#141414;
+      --text:#f2f2ef;
+      --muted:#9a9a94;
+      --line:#262626;
+      --line-strong:#f2f2ef;
+      --black:#f2f2ef;
+      --white:#0c0c0c;
+      --soft:#1c1c1c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Noto Sans JP","Zen Kaku Gothic New",system-ui,-apple-system,"Hiragino Kaku Gothic ProN",sans-serif;
+    line-height:1.85;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 0}
+  /* top meta */
+  .topbar{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:18px 0 14px;border-bottom:1px solid var(--line);
+    font-size:11px;letter-spacing:.18em;font-weight:700;text-transform:uppercase;color:var(--muted);
+  }
+  .topbar span:last-child{letter-spacing:.08em;text-transform:none;font-weight:500}
+  .status-dot{display:inline-block;width:7px;height:7px;background:var(--text);border-radius:50%;margin-right:7px;vertical-align:1px}
+  /* hero */
+  .hero{padding:56px 0 40px}
+  .hero-kicker{font-size:12px;letter-spacing:.22em;font-weight:700;color:var(--muted);margin:0 0 18px}
+  h1{
+    font-family:"Zen Kaku Gothic New","Noto Sans JP",sans-serif;
+    font-size:clamp(42px,9vw,76px);
+    line-height:1.05;letter-spacing:-.03em;font-weight:900;margin:0;
+  }
+  h1 .thin{display:block;font-size:clamp(22px,4.8vw,36px);font-weight:700;letter-spacing:-.01em;margin-top:14px;line-height:1.3}
+  .hero-lead{margin:28px 0 0;font-size:16.5px;line-height:2;max-width:600px;color:var(--text)}
+  .hero-lead strong{background:var(--text);color:var(--bg);padding:1px 6px;font-weight:700;white-space:nowrap}
+  .hero-note{margin-top:14px;font-size:13.5px;color:var(--muted);line-height:1.9}
+  /* facts */
+  .facts{
+    display:grid;grid-template-columns:1fr 1fr 1fr;
+    border:1px solid var(--line-strong);
+    background:var(--surface);
+    margin:8px 0 0;
+  }
+  .fact{padding:18px 16px 16px}
+  .fact + .fact{border-left:1px solid var(--line)}
+  .fact dt{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--muted);margin:0}
+  .fact dd{margin:6px 0 0;font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(20px,4vw,28px);line-height:1.15;letter-spacing:-.02em}
+  .fact p{margin:6px 0 0;font-size:12.5px;line-height:1.7;color:var(--muted)}
+  .nowline{
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    padding:12px 2px 0;font-size:12.5px;color:var(--muted);
+  }
+  .nowline b{color:var(--text);font-weight:700}
+  /* sections */
+  section{padding:52px 0 0}
+  .sec-head{display:flex;align-items:baseline;gap:14px;border-top:2px solid var(--line-strong);padding-top:18px;margin-bottom:22px}
+  .sec-num{font-size:11px;letter-spacing:.18em;font-weight:900;color:var(--muted)}
+  .sec-head h2{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(22px,5vw,30px);line-height:1.2;letter-spacing:-.02em;margin:0;font-weight:900}
+  .sec-head p{margin:0 0 0 auto;font-size:12px;color:var(--muted);white-space:nowrap}
+  .body-text{font-size:15.5px;line-height:2.05}
+  .body-text p{margin:0 0 1.1em}
+  .body-text p:last-child{margin-bottom:0}
+  .quote{
+    border-left:3px solid var(--text);
+    padding:4px 0 4px 18px;margin:24px 0;
+    font-family:"Zen Kaku Gothic New",sans-serif;font-weight:700;font-size:18px;line-height:1.7;
+  }
+  .quote span{display:block;font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.8}
+  /* spec list */
+  .spec{border-top:1px solid var(--line)}
+  .spec-row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+  .spec-row dt{font-weight:900;font-size:14px;display:flex;align-items:center;gap:8px}
+  .spec-row dt::after{content:"→";color:var(--muted);font-weight:400}
+  .spec-row dd{margin:0;font-size:15px;line-height:1.9}
+  .spec-row dd small{display:block;color:var(--muted);font-size:13px;margin-top:2px;line-height:1.8}
+  /* weak list - daradara */
+  .weak-intro{font-size:15.5px;line-height:2.05;margin-bottom:8px}
+  .weak-list{list-style:none;margin:0;padding:0;counter-reset:weak}
+  .weak-list li{
+    counter-increment:weak;
+    display:grid;grid-template-columns:44px 1fr;gap:14px;
+    padding:20px 0;border-bottom:1px solid var(--line);
+  }
+  .weak-list li::before{
+    content:counter(weak,decimal-leading-zero);
+    font-size:11px;letter-spacing:.12em;font-weight:900;color:var(--muted);padding-top:5px;
+  }
+  .weak-list h3{margin:0;font-size:16px;font-weight:900;line-height:1.5}
+  .weak-list h3 em{font-style:normal;background:var(--soft);padding:1px 7px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:2px;white-space:nowrap}
+  .weak-list p{margin:6px 0 0;font-size:14.5px;line-height:1.95;color:#2b2b28}
+  @media (prefers-color-scheme: dark){ .weak-list p{color:#d6d6d0} }
+  /* relation box */
+  .relation{
+    background:var(--black);color:var(--white);padding:28px 24px;margin-top:8px;
+  }
+  .relation h3{margin:0 0 12px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:20px;line-height:1.4;font-weight:900}
+  .relation p{margin:0 0 10px;font-size:14.5px;line-height:1.95;opacity:.92}
+  .relation p:last-child{margin-bottom:0}
+  .relation .small{font-size:13px;opacity:.65}
+  /* closing */
+  .closing{padding:56px 0 64px;text-align:left}
+  .closing-big{font-family:"Zen Kaku Gothic New",sans-serif;font-size:clamp(24px,5.5vw,34px);font-weight:900;line-height:1.5;letter-spacing:-.02em;margin:0 0 16px}
+  .closing p{font-size:15px;line-height:2;color:var(--muted);margin:0 0 10px;max-width:560px}
+  .closing p b{color:var(--text)}
+  footer{border-top:1px solid var(--line);padding:18px 0 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;color:var(--muted);font-weight:700}
+  @media (max-width:560px){
+    .hero{padding:40px 0 32px}
+    .facts{grid-template-columns:1fr}
+    .fact + .fact{border-left:none;border-top:1px solid var(--line)}
+    .spec-row{grid-template-columns:1fr;gap:4px}
+    .sec-head p{display:none}
+    .weak-list li{grid-template-columns:32px 1fr;gap:10px}
+    .relation{padding:24px 18px}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <span>Profile</span>
+    <span><span class="status-dot" aria-hidden="true"></span><span id="clockLabel">現在 大学3年</span></span>
+  </div>
+
+  <header class="hero">
+    <p class="hero-kicker">はじめまして</p>
+    <h1>21時に寝る、<span class="thin">大学3年です。</span></h1>
+    <p class="hero-lead">
+      生活スタイルは周りから<strong>「おじさん」</strong>と言われてます。
+      派手なことは何もありません。自慢もありません。
+      あるのは、早寝と散歩と、黒い服くらいです。
+    </p>
+    <p class="hero-note">顔写真は載せていません。文章だけで判断してください。それで十分伝わると思います。</p>
+
+    <dl class="facts" aria-label="基本データ">
+      <div class="fact">
+        <dt>就寝</dt>
+        <dd>21:00</dd>
+        <p>幼稚園の頃から変わっていません</p>
+      </div>
+      <div class="fact">
+        <dt>散歩</dt>
+        <dd>2時間〜</dd>
+        <p>普通に歩いちゃいます。健康的です</p>
+      </div>
+      <div class="fact">
+        <dt>服装</dt>
+        <dd>黒がメイン</dd>
+        <p>おしゃれには全く興味ありません</p>
+      </div>
+    </dl>
+    <div class="nowline">
+      <span id="sleepNote">今日も <b>21:00</b> には寝ます。</span>
+      <span>夜更かし経験 — <b>なし</b></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- 01 生活 -->
+    <section aria-labelledby="life">
+      <div class="sec-head">
+        <span class="sec-num">01</span>
+        <h2 id="life">生活について</h2>
+        <p>早寝だけは一貫している</p>
+      </div>
+      <div class="body-text">
+        <p>寝る時間は幼稚園の頃から変わっていません。（21時には寝ます。）<br>夜更かししたことないです。</p>
+      </div>
+      <blockquote class="quote">
+        夜更かしって、何が楽しいの？？
+        <span>本気で分かりません。夜は寝るものだと思っています。その分、朝は普通に起きます。</span>
+      </blockquote>
+      <div class="body-text">
+        <p>周りから「おじさん」と言われるのも、たぶんこの生活リズムのせいです。大学生らしい夜の過ごし方は、していませんし、できていません。</p>
+      </div>
+    </section>
+
+    <!-- 02 散歩 -->
+    <section aria-labelledby="walk">
+      <div class="sec-head">
+        <span class="sec-num">02</span>
+        <h2 id="walk">散歩にはまってます</h2>
+        <p>趣味はこれ</p>
+      </div>
+      <div class="body-text">
+        <p>散歩にはまってまして、2時間は普通に歩いちゃいます。（散歩は健康的です。）</p>
+        <p>特別な目的地があるわけではありません。ただ歩くのが好きで、気づいたら時間が経っています。お金もかからないし、体にもいい。自分には合っていると思います。</p>
+      </div>
+    </section>
+
+    <!-- 03 見た目とトーク -->
+    <section aria-labelledby="spec">
+      <div class="sec-head">
+        <span class="sec-num">03</span>
+        <h2 id="spec">見た目とトーク</h2>
+        <p>盛っていません</p>
+      </div>
+      <dl class="spec">
+        <div class="spec-row">
+          <dt>おしゃれ</dt>
+          <dd>全く興味ありません。（黒がメイン）
+            <small>服を選ぶ時間は短いです。黒ならだいたい合う、で済ませています。</small>
+          </dd>
+        </div>
+        <div class="spec-row">
+          <dt>顔</dt>
+          <dd>イケメンではありません
+            <small>元の文章には「写真のとおり」と書きましたが、このページでは写真は載せていません。察してください。</small>
+          </dd>
+        </div>
+        <div class="spec-row">
+          <dt>トーク</dt>
+          <dd>普通です
+            <small>ただ、生活スタイルが変なので意外と面白いかもしれません。（好奇心はあるので、いろいろ知りたいですね。）聞くのは好きです。</small>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 04 苦手なこと -->
+    <section aria-labelledby="weak">
+      <div class="sec-head">
+        <span class="sec-num">04</span>
+        <h2 id="weak">苦手なこと、だらだらと</h2>
+        <p>自慢の代わりに</p>
+      </div>
+      <p class="weak-intro">自慢はいらないので、苦手なことを正直に書いておきます。読めばだいたい、どんな人間か分かると思います。</p>
+
+      <ol class="weak-list">
+        <li>
+          <div>
+            <h3>夜更かし <em>経験なし</em></h3>
+            <p>したことがありません。21時を過ぎると眠くなります。夜遅くまで起きている人の体力が羨ましいというより、不思議です。夜の誘いは、時間によっては寝ています。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>おしゃれ <em>興味なし</em></h3>
+            <p>全く興味がありません。服は黒がメインで、コーディネートを考えるという発想がそもそも薄いです。おしゃれな人と並ぶと差ははっきり出ます。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>見た目で勝負すること <em>無理です</em></h3>
+            <p>イケメンではありません。そこは最初から諦めています。顔でどうこうなるタイプではないので、期待しないでください。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>トークで盛り上げること <em>普通です</em></h3>
+            <p>トークは普通です。バラエティみたいな切り返しはできません。ただ、生活が少し変なので、話のネタだけは人とズレているかもしれません。好奇心はあるので、相手の話を聞くのは好きなほうです。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>女性との出会い <em>ゼロです</em></h3>
+            <p>もちろん、こんな人間ですので、今まで女性との出会いはゼロです。安心してください。経験値がない分、変に慣れている感じもありません。そのままです。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>自分を売り込むこと <em>需要は承知のうえ</em></h3>
+            <p>僕の需要はそこまで多くないことを承知のうえ、暇なのでやってます。キラキラしたアピールポイントを並べるのは得意ではないし、並べるものも多くありません。</p>
+          </div>
+        </li>
+        <li>
+          <div>
+            <h3>大学生らしい夜の過ごし方 <em>していません</em></h3>
+            <p>夜更かしをしない時点で、だいぶ外れています。生活は地味で、早寝で、散歩が長い。それが日常です。刺激を求める人には物足りないと思います。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 05 人となり -->
+    <section aria-labelledby="person">
+      <div class="sec-head">
+        <span class="sec-num">05</span>
+        <h2 id="person">それでも、という方へ</h2>
+      </div>
+      <div class="relation">
+        <h3>精神年齢は高めです。年上の方も大歓迎です。</h3>
+        <p>（もちろん年下・同年代も大歓迎です。）</p>
+        <p>僕の予想では、年下・同年代の方はもっと、イケメンでお金持ちの男性に行くと思います。なので、そうでない僕に興味を持つ方がいれば、それはかなりありがたいことです。</p>
+        <p class="small">こんな僕ですが、ここまで読んでいただいた方には、納得していただける点があったのではないでしょうか？？</p>
+      </div>
+    </section>
+
+    <!-- closing -->
+    <div class="closing">
+      <p class="closing-big">ま、気になることが<br>ありましたら気楽にどーぞ。</p>
+      <p>ありがとうございました。<b>お身体にはお気をつけてお越しくださいませ。</b></p>
+      <p>21時には寝てしまいますが、それ以外は普通に対応します。散歩の話と、早寝の話ならいくらでもできます。</p>
+    </div>
+  </main>
+
+  <footer>
+    <span>PROFILE — 大学3年</span>
+    <span>就寝 21:00 / 散歩 2H / 黒がメイン</span>
+  </footer>
+</div>
+
+<script>
+  (function(){
+    function update(){
+      var now = new Date();
+      var h = now.getHours();
+      var m = now.getMinutes();
+      var el = document.getElementById('sleepNote');
+      var label = document.getElementById('clockLabel');
+      if(!el) return;
+      if(h >= 21 || h < 5){
+        el.innerHTML = '今は <b>就寝時間</b> です — 21:00には寝ます';
+        if(label) label.textContent = '現在 就寝時間帯';
+      } else if(h >= 20){
+        el.innerHTML = 'あと少しで <b>21:00</b> — もうすぐ寝ます';
+        if(label) label.textContent = '現在 大学3年 ・ もうすぐ就寝';
+      } else {
+        var remainH = 20 - h;
+        var remainM = 60 - m;
+        if(remainM === 60){ remainM = 0; remainH += 1; }
+        el.innerHTML = '今日も <b>21:00</b> には寝ます — あと約 ' + remainH + '時間' + (remainM ? remainM + '分' : '');
+        if(label) label.textContent = '現在 大学3年';
+      }
+    }
+    update();
+    setInterval(update, 60000);
+  })();
+</script>
+</body>
+</html>
